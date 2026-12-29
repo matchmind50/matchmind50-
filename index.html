@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatchMind 50 | Cricket Predictions</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f8f5;
+  color: #202b25;
+}
+header {
+  background: #123b2d;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+header h1 { color: #e7c77b; }
+nav {
+  padding: 15px;
+  text-align: center;
+  background: white;
+}
+nav a {
+  color: #123b2d;
+  text-decoration: none;
+  margin: 8px;
+}
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: #e9e5d7;
+}
+.hero h2 { font-size: 32px; }
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  background: #bd984b;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+section {
+  padding: 30px 20px;
+  text-align: center;
+}
+.card {
+  background: white;
+  padding: 22px;
+  margin: 15px auto;
+  max-width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000010;
+}
+input, select, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+button {
+  background: #123b2d;
+  color: white;
+  border: 0;
+  font-size: 16px;
+}
+footer {
+  background: #123b2d;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MATCHMIND 50</h1>
+  <p>Cricket Match Insights & Analysis</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#booking">Enquiry</a>
+</nav>
+
+<div class="hero" id="home">
+  <h2>Welcome to MatchMind 50</h2>
+  <p>Cricket match analysis across leagues worldwide.</p>
+  <a href="#booking" class="btn">Send Enquiry</a>
+</div>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="card">
+    <h3>Toss Analysis</h3>
+    <p>Pre-match toss insights.</p>
+    <h2>$50</h2>
+  </div>
+  <div class="card">
+    <h3>Match Winner Analysis</h3>
+    <p>Match research and insights.</p>
+    <h2>$50</h2>
+  </div>
+  <div class="card">
+    <h3>Season Analysis</h3>
+    <p>Tournament performance insights.</p>
+    <h2>$50</h2>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Request Information</h2>
+  <div class="card">
+    <form id="enquiryForm">
+      <input id="customer" placeholder="Your Name" required>
+      <input id="phone" type="tel" placeholder="WhatsApp Number" required>
+      <select id="league">
+        <option>IPL</option>
+        <option>BBL</option>
+        <option>PSL</option>
+        <option>International Cricket</option>
+        <option>Other League</option>
+      </select>
+      <select id="service">
+        <option>Toss Analysis</option>
+        <option>Match Winner Analysis</option>
+        <option>Season Analysis</option>
+      </select>
+      <input id="match" placeholder="Enter Match Name" required>
+      <button type="submit">Send Enquiry on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2027 MatchMind 50</p>
+  <p>Predictions are opinions, not guaranteed results.</p>
+</footer>
+
+<script>
+document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const message = `Name: ${document.getElementById("customer").value}
+WhatsApp: ${document.getElementById("phone").value}
+League: ${document.getElementById("league").value}
+Service: ${document.getElementById("service").value}
+Match: ${document.getElementById("match").value}`;
+  alert("Enquiry details ready. WhatsApp connection will be added after the business number is configured.");
+});
+</script>
+
+</body>
+</html>
