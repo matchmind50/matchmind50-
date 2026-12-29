@@ -1,157 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MatchMind 50 | Cricket Predictions</title>
+<title>MatchMind 50 | Cricket Match Analysis & Predictions</title>
+<meta name="description" content="MatchMind 50 provides cricket match analysis and predictions for IPL, BBL, PSL, BPL and international cricket.">
+<meta name="keywords" content="cricket analysis, cricket predictions, IPL analysis, match winner analysis">
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f8f8f5;
-  color: #202b25;
-}
-header {
-  background: #123b2d;
-  color: white;
-  padding: 22px;
-  text-align: center;
-}
-header h1 { color: #e7c77b; }
-nav {
-  padding: 15px;
-  text-align: center;
-  background: white;
-}
-nav a {
-  color: #123b2d;
-  text-decoration: none;
-  margin: 8px;
-}
-.hero {
-  padding: 55px 20px;
-  text-align: center;
-  background: #e9e5d7;
-}
-.hero h2 { font-size: 32px; }
-.btn {
-  display: inline-block;
-  padding: 13px 22px;
-  background: #bd984b;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
-}
-section {
-  padding: 30px 20px;
-  text-align: center;
-}
-.card {
-  background: white;
-  padding: 22px;
-  margin: 15px auto;
-  max-width: 420px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #00000010;
-}
-input, select, button {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-}
-button {
-  background: #123b2d;
-  color: white;
-  border: 0;
-  font-size: 16px;
-}
-footer {
-  background: #123b2d;
-  color: white;
-  padding: 22px;
-  text-align: center;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:white;line-height:1.6}
+header{padding:24px 18px;text-align:center;background:#101f32}
+header h1{color:#42e6b5;font-size:32px;margin:0}
+header p{color:#cbd5e1}
+nav{padding:14px;text-align:center;background:#14263b}
+nav a{color:white;text-decoration:none;margin:0 12px}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#102d43,#07111f)}
+.hero h2{font-size:34px;color:#42e6b5}
+.hero p{max-width:650px;margin:auto;color:#d4deea}
+section{padding:35px 20px;max-width:900px;margin:auto}
+h2{color:#42e6b5}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#14263b;padding:22px;border-radius:12px}
+.price{font-size:28px;color:#42e6b5;font-weight:bold}
+form{background:#14263b;padding:22px;border-radius:12px}
+input,select,textarea{width:100%;padding:13px;margin:9px 0;border:0;border-radius:7px;font-size:16px}
+button{background:#42e6b5;color:#07111f;border:0;padding:14px 22px;border-radius:7px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
+.note{color:#bdc9d7;font-size:13px}
+footer{text-align:center;background:#101f32;padding:25px;color:#bdc9d7}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>MATCHMIND 50</h1>
-  <p>Cricket Match Insights & Analysis</p>
+<h1>MatchMind 50</h1>
+<p>Cricket Analysis & Match Predictions</p>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#services">Services</a>
-  <a href="#booking">Enquiry</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#enquiry">Enquiry</a>
 </nav>
 
-<div class="hero" id="home">
-  <h2>Welcome to MatchMind 50</h2>
-  <p>Cricket match analysis across leagues worldwide.</p>
-  <a href="#booking" class="btn">Send Enquiry</a>
+<div class="hero">
+<h2>Think Smart. Analyse Cricket.</h2>
+<p>Cricket match analysis and prediction insights for fans and cricket enthusiasts around the world.</p>
 </div>
 
-<section id="services">
-  <h2>Our Services</h2>
-  <div class="card">
-    <h3>Toss Analysis</h3>
-    <p>Pre-match toss insights.</p>
-    <h2>$50</h2>
-  </div>
-  <div class="card">
-    <h3>Match Winner Analysis</h3>
-    <p>Match research and insights.</p>
-    <h2>$50</h2>
-  </div>
-  <div class="card">
-    <h3>Season Analysis</h3>
-    <p>Tournament performance insights.</p>
-    <h2>$50</h2>
-  </div>
+<section id="about">
+<h2>About MatchMind 50</h2>
+<p>MatchMind 50 provides cricket match analysis and prediction insights across major cricket leagues and international matches. Our goal is to share match-related information in a clear and simple way.</p>
 </section>
 
-<section id="booking">
-  <h2>Request Information</h2>
-  <div class="card">
-    <form id="enquiryForm">
-      <input id="customer" placeholder="Your Name" required>
-      <input id="phone" type="tel" placeholder="WhatsApp Number" required>
-      <select id="league">
-        <option>IPL</option>
-        <option>BBL</option>
-        <option>PSL</option>
-        <option>International Cricket</option>
-        <option>Other League</option>
-      </select>
-      <select id="service">
-        <option>Toss Analysis</option>
-        <option>Match Winner Analysis</option>
-        <option>Season Analysis</option>
-      </select>
-      <input id="match" placeholder="Enter Match Name" required>
-      <button type="submit">Send Enquiry on WhatsApp</button>
-    </form>
-  </div>
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="card">
+<h3>Toss Analysis</h3>
+<p>Insights and analysis related to the match toss.</p>
+</div>
+<div class="card">
+<h3>Match Winner Analysis</h3>
+<p>Team performance analysis and match winner predictions.</p>
+</div>
+<div class="card">
+<h3>Tournament Analysis</h3>
+<p>Analysis of teams and potential tournament winners.</p>
+</div>
+<div class="card">
+<h3>Cricket Leagues</h3>
+<p>IPL, BBL, PSL, BPL and international cricket.</p>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<h2>Pricing</h2>
+<div class="card">
+<p>Individual match prediction request</p>
+<div class="price">$50 USD</div>
+<p>One payment covers one match prediction request. Each additional match requires a separate request and payment.</p>
+</div>
+</section>
+
+<section id="enquiry">
+<h2>Send Your Enquiry</h2>
+<p>Fill in your details. WhatsApp will open with your enquiry message ready to send.</p>
+
+<form id="enquiryForm">
+<input type="text" id="name" placeholder="Your Full Name" required>
+<input type="text" id="country" placeholder="Your Country" required>
+<select id="league" required>
+<option value="">Select Cricket League</option>
+<option>IPL</option>
+<option>BBL</option>
+<option>PSL</option>
+<option>BPL</option>
+<option>International Cricket</option>
+<option>Other League</option>
+</select>
+<input type="text" id="match" placeholder="Match / Team Names" required>
+<select id="service" required>
+<option value="">Select Service</option>
+<option>Toss Analysis</option>
+<option>Match Winner Analysis</option>
+<option>Tournament Winner Analysis</option>
+</select>
+<textarea id="details" placeholder="Additional details (optional)" rows="4"></textarea>
+<button type="submit">Send Enquiry on WhatsApp</button>
+</form>
+<p class="note">Your enquiry will be prepared in WhatsApp. You must press Send in WhatsApp to submit it.</p>
+</section>
+
+<section>
+<h2>Important Disclaimer</h2>
+<p class="note">All predictions and analysis are opinions based on available information, not guaranteed results. Cricket outcomes are uncertain. MatchMind 50 does not promise winnings or guaranteed returns. Please follow applicable local laws and regulations. This website does not accept bets or betting deposits.</p>
 </section>
 
 <footer>
-  <p>© 2027 MatchMind 50</p>
-  <p>Predictions are opinions, not guaranteed results.</p>
+<p>© 2026 MatchMind 50. All Rights Reserved.</p>
+<p>Cricket Analysis & Information</p>
 </footer>
 
 <script>
-document.getElementById("enquiryForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const message = `Name: ${document.getElementById("customer").value}
-WhatsApp: ${document.getElementById("phone").value}
-League: ${document.getElementById("league").value}
-Service: ${document.getElementById("service").value}
-Match: ${document.getElementById("match").value}`;
-  alert("Enquiry details ready. WhatsApp connection will be added after the business number is configured.");
+document.getElementById("enquiryForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const phone="917696535319";
+const message=
+"Hello MatchMind 50! I want to make an enquiry.\n\n"+
+"Name: "+document.getElementById("name").value+"\n"+
+"Country: "+document.getElementById("country").value+"\n"+
+"League: "+document.getElementById("league").value+"\n"+
+"Match: "+document.getElementById("match").value+"\n"+
+"Service: "+document.getElementById("service").value+"\n"+
+"Details: "+document.getElementById("details").value;
+
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 });
 </script>
 
