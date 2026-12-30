@@ -3,144 +3,309 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MatchMind 50 | Cricket Match Analysis & Predictions</title>
-<meta name="description" content="MatchMind 50 provides cricket match analysis and predictions for IPL, BBL, PSL, BPL and international cricket.">
-<meta name="keywords" content="cricket analysis, cricket predictions, IPL analysis, match winner analysis">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatchMind50 | Cricket Hub</title>
 <style>
+:root{--bg:#07130f;--panel:#10251c;--gold:#e8c779;--green:#0e9b68;--white:#f4f5ef;--muted:#a9b9ae}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:white;line-height:1.6}
-header{padding:24px 18px;text-align:center;background:#101f32}
-header h1{color:#42e6b5;font-size:32px;margin:0}
-header p{color:#cbd5e1}
-nav{padding:14px;text-align:center;background:#14263b}
-nav a{color:white;text-decoration:none;margin:0 12px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#102d43,#07111f)}
-.hero h2{font-size:34px;color:#42e6b5}
-.hero p{max-width:650px;margin:auto;color:#d4deea}
-section{padding:35px 20px;max-width:900px;margin:auto}
-h2{color:#42e6b5}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#14263b;padding:22px;border-radius:12px}
-.price{font-size:28px;color:#42e6b5;font-weight:bold}
-form{background:#14263b;padding:22px;border-radius:12px}
-input,select,textarea{width:100%;padding:13px;margin:9px 0;border:0;border-radius:7px;font-size:16px}
-button{background:#42e6b5;color:#07111f;border:0;padding:14px 22px;border-radius:7px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
-.note{color:#bdc9d7;font-size:13px}
-footer{text-align:center;background:#101f32;padding:25px;color:#bdc9d7}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(120deg,#06140e,#123d29);border-bottom:1px solid #b99a52}
+.logo{font-size:27px;font-weight:900;color:var(--gold)}
+header p{color:var(--muted);margin:7px 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#091a12;position:sticky;top:0;z-index:5}
+button{cursor:pointer;border:1px solid #947b42;background:#173b2a;color:var(--gold);padding:11px 14px;border-radius:9px;font-weight:bold}
+button:active{transform:scale(.97)}
+nav button{white-space:nowrap}
+button.active,.primary{background:var(--gold);color:#101a10}
+main{padding:16px;max-width:1050px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1,h2,h3{color:var(--gold)}
+.hero{padding:25px 18px;border-radius:16px;background:linear-gradient(135deg,#16472e,#07130f);border:1px solid #987b3e;margin-bottom:18px}
+.hero h1{font-size:30px;margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid #34533f;border-radius:13px;padding:15px;margin:10px 0}
+.card h3{margin-top:0}
+.muted{color:var(--muted);font-size:13px}
+.score{font-size:23px;font-weight:bold;color:#fff;margin:10px 0}
+.tag{display:inline-block;background:#204d34;color:#cde9d2;border-radius:20px;padding:5px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #56715c;background:#0a1b12;color:white;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+td,th{padding:10px 7px;border-bottom:1px solid #34533f;text-align:left}
+th{color:var(--gold)}
+.status{color:#8ee4a9}
+footer{padding:25px;text-align:center;color:var(--muted);border-top:1px solid #34533f;margin-top:30px}
+a{color:var(--gold)}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
 <header>
-<h1>MatchMind 50</h1>
-<p>Cricket Analysis & Match Predictions</p>
+ <div class="logo">🏏 MATCHMIND 50</div>
+ <p>Your Cricket • Your Scores • Your Analysis</p>
 </header>
 
-<nav>
-<a href="#about">About</a>
-<a href="#services">Services</a>
-<a href="#pricing">Pricing</a>
-<a href="#enquiry">Enquiry</a>
+<nav id="nav">
+ <button class="active" data-page="home">Home</button>
+ <button data-page="live">Live Scores</button>
+ <button data-page="fixtures">Fixtures</button>
+ <button data-page="results">Results</button>
+ <button data-page="series">Series</button>
+ <button data-page="points">Points Table</button>
+ <button data-page="teams">Teams</button>
+ <button data-page="players">Players</button>
+ <button data-page="analysis">Analysis</button>
+ <button data-page="contact">Contact</button>
 </nav>
 
-<div class="hero">
-<h2>Think Smart. Analyse Cricket.</h2>
-<p>Cricket match analysis and prediction insights for fans and cricket enthusiasts around the world.</p>
-</div>
-
-<section id="about">
-<h2>About MatchMind 50</h2>
-<p>MatchMind 50 provides cricket match analysis and prediction insights across major cricket leagues and international matches. Our goal is to share match-related information in a clear and simple way.</p>
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <span class="tag">CRICKET HUB</span>
+  <h1>Welcome to MatchMind50</h1>
+  <p>Live cricket scores, match information, fixtures, results and cricket analysis.</p>
+  <button class="primary" onclick="showPage('live')">Explore Live Scores →</button>
+ </div>
+ <h2>Cricket Centre</h2>
+ <div class="grid">
+  <button onclick="showPage('live')">🔴 Live Scores</button>
+  <button onclick="showPage('fixtures')">📅 Fixtures</button>
+  <button onclick="showPage('results')">🏆 Results</button>
+  <button onclick="showPage('series')">🏏 Series</button>
+  <button onclick="showPage('points')">📊 Points Table</button>
+  <button onclick="showPage('players')">⭐ Players</button>
+ </div>
+ <div class="card">
+  <h3>Latest Match Updates</h3>
+  <p class="muted">Load current match data to see available scores.</p>
+  <button onclick="loadLive()">Load Current Matches</button>
+ </div>
 </section>
 
-<section id="services">
-<h2>Our Services</h2>
-<div class="services">
-<div class="card">
-<h3>Toss Analysis</h3>
-<p>Insights and analysis related to the match toss.</p>
-</div>
-<div class="card">
-<h3>Match Winner Analysis</h3>
-<p>Team performance analysis and match winner predictions.</p>
-</div>
-<div class="card">
-<h3>Tournament Analysis</h3>
-<p>Analysis of teams and potential tournament winners.</p>
-</div>
-<div class="card">
-<h3>Cricket Leagues</h3>
-<p>IPL, BBL, PSL, BPL and international cricket.</p>
-</div>
-</div>
+<section class="page" id="live">
+ <h1>🔴 Live Scores</h1>
+ <p class="muted">Current matches and available live score information.</p>
+ <button class="primary" onclick="loadLive()">Refresh Live Scores</button>
+ <div id="liveData" class="card">Tap Refresh Live Scores to load data.</div>
 </section>
 
-<section id="pricing">
-<h2>Pricing</h2>
-<div class="card">
-<p>Individual match prediction request</p>
-<div class="price">$50 USD</div>
-<p>One payment covers one match prediction request. Each additional match requires a separate request and payment.</p>
-</div>
+<section class="page" id="fixtures">
+ <h1>📅 Fixtures & Schedule</h1>
+ <button onclick="loadMatches()">Load Fixtures</button>
+ <div id="fixtureData" class="card">Upcoming and listed matches will appear here.</div>
 </section>
 
-<section id="enquiry">
-<h2>Send Your Enquiry</h2>
-<p>Fill in your details. WhatsApp will open with your enquiry message ready to send.</p>
-
-<form id="enquiryForm">
-<input type="text" id="name" placeholder="Your Full Name" required>
-<input type="text" id="country" placeholder="Your Country" required>
-<select id="league" required>
-<option value="">Select Cricket League</option>
-<option>IPL</option>
-<option>BBL</option>
-<option>PSL</option>
-<option>BPL</option>
-<option>International Cricket</option>
-<option>Other League</option>
-</select>
-<input type="text" id="match" placeholder="Match / Team Names" required>
-<select id="service" required>
-<option value="">Select Service</option>
-<option>Toss Analysis</option>
-<option>Match Winner Analysis</option>
-<option>Tournament Winner Analysis</option>
-</select>
-<textarea id="details" placeholder="Additional details (optional)" rows="4"></textarea>
-<button type="submit">Send Enquiry on WhatsApp</button>
-</form>
-<p class="note">Your enquiry will be prepared in WhatsApp. You must press Send in WhatsApp to submit it.</p>
+<section class="page" id="results">
+ <h1>🏆 Match Results</h1>
+ <button onclick="loadMatches()">Load Results</button>
+ <div id="resultData" class="card">Completed matches will appear here.</div>
 </section>
 
-<section>
-<h2>Important Disclaimer</h2>
-<p class="note">All predictions and analysis are opinions based on available information, not guaranteed results. Cricket outcomes are uncertain. MatchMind 50 does not promise winnings or guaranteed returns. Please follow applicable local laws and regulations. This website does not accept bets or betting deposits.</p>
+<section class="page" id="series">
+ <h1>🏏 Cricket Series</h1>
+ <button onclick="loadSeries()">Load Series</button>
+ <div id="seriesData" class="card">IPL, international and other covered series will appear here.</div>
+ <div id="seriesDetail"></div>
 </section>
+
+<section class="page" id="points">
+ <h1>📊 Points Table</h1>
+ <div class="card">
+  <p>Choose a tournament to check available standings.</p>
+  <input id="seriesId" placeholder="Series ID (if standings API is available)">
+  <button onclick="showPointsNotice()">Check Points Table</button>
+  <div id="pointsData" class="muted">Standings require a supported tournament points-table data source. Match scores alone cannot calculate official NRR or standings.</div>
+ </div>
+</section>
+
+<section class="page" id="teams">
+ <h1>🏟️ Teams</h1>
+ <button onclick="loadLive()">Load Teams from Current Matches</button>
+ <div id="teamData" class="card">Teams will be collected from API match data.</div>
+</section>
+
+<section class="page" id="players">
+ <h1>⭐ Player Search</h1>
+ <input id="playerName" placeholder="Enter player name">
+ <button onclick="searchPlayer()">Search Player</button>
+ <div id="playerData" class="card">Search for a player.</div>
+</section>
+
+<section class="page" id="analysis">
+ <h1>📈 Match Analysis</h1>
+ <div class="card">
+  <h3>Match Information</h3>
+  <p>View available match scores, team information and status from the cricket data provider.</p>
+  <button onclick="showPage('live')">Open Live Matches</button>
+ </div>
+ <div class="card">
+  <h3>Toss & Winner Analysis</h3>
+  <p class="muted">Analysis is informational only. No guaranteed predictions or winnings.</p>
+ </div>
+</section>
+
+<section class="page" id="contact">
+ <h1>Contact MatchMind50</h1>
+ <div class="card">
+  <h3>WhatsApp Enquiry</h3>
+  <p>Contact us for enquiries and match analysis services.</p>
+  <button class="primary" onclick="window.open('https://wa.me/917696535319','_blank')">Chat on WhatsApp</button>
+  <p>Email: <a href="mailto:Ranavishal063@gmail.com">Ranavishal063@gmail.com</a></p>
+ </div>
+ <div class="card">
+  <h3>Pricing</h3>
+  <div class="score">$50 USD</div>
+  <p class="muted">One match request. Each additional match requires a separate request/payment.</p>
+ </div>
+ <div class="card">
+  <h3>Disclaimer</h3>
+  <p class="muted">All predictions and analysis are opinions based on available information, not guaranteed results. Cricket outcomes are uncertain. MatchMind 50 does not promise winnings or guaranteed returns. Please follow applicable local laws and regulations. This website does not accept bets or betting deposits.</p>
+ </div>
+</section>
+</main>
 
 <footer>
-<p>© 2026 MatchMind 50. All Rights Reserved.</p>
-<p>Cricket Analysis & Information</p>
+ <p>© 2026 MatchMind50. All Rights Reserved.</p>
+ <p>Cricket information is subject to API availability and coverage.</p>
+ <p><a href="mailto:Ranavishal063@gmail.com">Contact Us</a></p>
 </footer>
 
 <script>
-document.getElementById("enquiryForm").addEventListener("submit",function(event){
-event.preventDefault();
+/* Paste your NEW CricketData API key below.
+   Do not share your key publicly. */
+const API_KEY = "a05afeaa-5254-4f2b-9067-c86230495f9a;
+const BASE = "https://api.cricapi.com/v1/";
 
-const phone="917696535319";
-const message=
-"Hello MatchMind 50! I want to make an enquiry.\n\n"+
-"Name: "+document.getElementById("name").value+"\n"+
-"Country: "+document.getElementById("country").value+"\n"+
-"League: "+document.getElementById("league").value+"\n"+
-"Match: "+document.getElementById("match").value+"\n"+
-"Service: "+document.getElementById("service").value+"\n"+
-"Details: "+document.getElementById("details").value;
-
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");
+ if(b) showPage(b.dataset.page);
 });
-</script>
 
+async function api(endpoint,params={}){
+ if(!API_KEY || API_KEY.includes("PASTE_")){
+  throw new Error("Please add your API key inside the code first.");
+ }
+ const url=new URL(BASE+endpoint);
+ url.searchParams.set("apikey",API_KEY);
+ url.searchParams.set("offset","0");
+ Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+ const response=await fetch(url);
+ if(!response.ok) throw new Error("API connection error: "+response.status);
+ const json=await response.json();
+ if(json.status!=="success") throw new Error(json.reason||"API request failed. Check your API quota and plan.");
+ return json.data;
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function scoreText(scores){
+ if(!Array.isArray(scores)||!scores.length)return "Score not available";
+ return scores.map(s=>`${esc(s.inning||s.team||"Innings")}: ${s.r??"-"}/${s.w??"-"} (${s.o??"-"} overs)`).join("<br>");
+}
+function matchCard(m,showDetail=true){
+ const teams=Array.isArray(m.teams)?m.teams.join(" vs "):(m.name||"Match");
+ return `<div class="card">
+ <span class="tag">${esc((m.matchType||"CRICKET").toUpperCase())}</span>
+ <h3>${esc(teams)}</h3>
+ <div class="score">${scoreText(m.score)}</div>
+ <p class="status">${esc(m.status||"Status unavailable")}</p>
+ <p class="muted">${esc(m.date||"")} ${m.venue?"• "+esc(m.venue):""}</p>
+ ${showDetail&&m.id?`<button onclick="loadScorecard('${esc(m.id)}')">View Scorecard</button>`:""}
+ </div>`;
+}
+function errorBox(err){return `<p style="color:#ffb5a8">⚠️ ${esc(err.message||err)}</p>`;}
+
+async function loadLive(){
+ const el=document.getElementById("liveData");
+ el.innerHTML="Loading current matches...";
+ try{
+  const data=await api("currentMatches");
+  el.innerHTML=Array.isArray(data)&&data.length?data.map(m=>matchCard(m)).join(""):"No current matches returned by API.";
+  showTeams(data||[]);
+ }catch(e){el.innerHTML=errorBox(e);}
+}
+async function loadMatches(){
+ const f=document.getElementById("fixtureData"),r=document.getElementById("resultData");
+ f.innerHTML="Loading matches...";r.innerHTML="Loading results...";
+ try{
+  const data=await api("matches");
+  const list=Array.isArray(data)?data:[];
+  const now=new Date();
+  const upcoming=list.filter(m=>m.date && new Date(m.date)>=new Date(now.toDateString()));
+  const completed=list.filter(m=>m.status && /won|draw|tied|no result|abandoned/i.test(m.status));
+  f.innerHTML=upcoming.length?upcoming.map(m=>matchCard(m)).join(""):"No upcoming fixtures returned in this API list.";
+  r.innerHTML=completed.length?completed.map(m=>matchCard(m)).join(""):"No completed results returned in this API list.";
+ }catch(e){f.innerHTML=errorBox(e);r.innerHTML=errorBox(e);}
+}
+async function loadSeries(){
+ const el=document.getElementById("seriesData");
+ el.innerHTML="Loading series...";
+ try{
+  const data=await api("series");
+  el.innerHTML=(data||[]).map(s=>`<div class="card">
+  <h3>${esc(s.name)}</h3>
+  <p class="muted">${esc(s.startDate||"")} – ${esc(s.endDate||"")}</p>
+  <p>Matches: ${esc(s.matches??"Not listed")} | T20: ${esc(s.t20??0)} | ODI: ${esc(s.odi??0)} | Test: ${esc(s.test??0)}</p>
+  <button onclick="loadSeriesInfo('${esc(s.id)}')">View Series Details</button>
+  </div>`).join("")||"No series found.";
+ }catch(e){el.innerHTML=errorBox(e);}
+}
+async function loadSeriesInfo(id){
+ const el=document.getElementById("seriesDetail");
+ el.innerHTML="Loading series details...";
+ try{
+  const d=await api("series_info",{id});
+  const info=d.info||{};
+  const list=d.matchList||[];
+  el.innerHTML=`<div class="card"><h2>${esc(info.name||"Series Details")}</h2>
+  <p>Matches listed: ${list.length}</p>
+  ${list.map(m=>matchCard(m,false)).join("")}</div>`;
+ }catch(e){el.innerHTML=errorBox(e);}
+}
+async function loadScorecard(id){
+ const target=document.getElementById("liveData");
+ target.innerHTML="Loading scorecard...";
+ try{
+  const d=await api("match_scorecard",{id});
+  target.innerHTML=`<div class="card"><h2>Full Scorecard</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:white">${esc(JSON.stringify(d,null,2))}</pre></div>`;
+ }catch(e){
+  target.innerHTML=errorBox(e)+"<p class='muted'>Full scorecard may require a paid Fantasy API plan or may not be enabled for this match.</p>";
+ }
+}
+function showTeams(matches){
+ const teams=[...new Set((matches||[]).flatMap(m=>m.teams||[]))];
+ document.getElementById("teamData").innerHTML=teams.length?
+  `<div class="grid">${teams.map(t=>`<div class="card">${esc(t)}</div>`).join("")}</div>`:
+  "No team list available from current matches.";
+}
+async function searchPlayer(){
+ const name=document.getElementById("playerName").value.trim();
+ const el=document.getElementById("playerData");
+ if(!name){el.innerHTML="Please enter a player name.";return;}
+ el.innerHTML="Searching...";
+ try{
+  const d=await api("players",{search:name});
+  el.innerHTML=(d||[]).map(p=>`<div class="card"><h3>${esc(p.name||p.playerName)}</h3><p>${esc(p.country||"")}</p>${p.id?`<button onclick="loadPlayerInfo('${esc(p.id)}')">Player Details</button>`:""}</div>`).join("")||"No players found.";
+ }catch(e){el.innerHTML=errorBox(e);}
+}
+async function loadPlayerInfo(id){
+ const el=document.getElementById("playerData");
+ el.innerHTML="Loading player details...";
+ try{
+  const d=await api("players_info",{id});
+  el.innerHTML=`<pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(d,null,2))}</pre>`;
+ }catch(e){el.innerHTML=errorBox(e);}
+}
+function showPointsNotice(){
+ document.getElementById("pointsData").innerHTML=
+ "Official league standings and NRR are not supplied by the basic match-list response. A supported standings/points-table API or verified tournament data source is needed. Fantasy match_points is fantasy scoring, not a tournament points table.";
+}
+</script>
 </body>
 </html>
