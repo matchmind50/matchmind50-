@@ -1,311 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MatchMind50 Updated | Cricket Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130f">
+<title>MatchMind50 | Cricket Hub</title>
 <style>
-:root{--bg:#07130f;--panel:#10251c;--gold:#e8c779;--green:#0e9b68;--white:#f4f5ef;--muted:#a9b9ae}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#06140e,#123d29);border-bottom:1px solid #b99a52}
-.logo{font-size:27px;font-weight:900;color:var(--gold)}
-header p{color:var(--muted);margin:7px 0}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#091a12;position:sticky;top:0;z-index:5}
-button{cursor:pointer;border:1px solid #947b42;background:#173b2a;color:var(--gold);padding:11px 14px;border-radius:9px;font-weight:bold}
-button:active{transform:scale(.97)}
-nav button{white-space:nowrap}
+:root{--bg:#07130f;--panel:#10251c;--gold:#e8c779;--green:#0e9b68;--white:#f4f5ef;--muted:#a9b9ae;--line:#34533f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:18px 15px;background:linear-gradient(120deg,#06140e,#123d29);border-bottom:1px solid #947b42}
+.logo{font-size:27px;font-weight:900;color:var(--gold)}header p{color:var(--muted);margin:6px 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#091a12;position:sticky;top:0;z-index:10;-webkit-overflow-scrolling:touch}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid #947b42;background:#173b2a;color:var(--gold);padding:12px 14px;border-radius:9px;font-weight:bold;font-size:14px;min-height:44px}
+button:active{transform:scale(.98);opacity:.85}nav button{white-space:nowrap}
 button.active,.primary{background:var(--gold);color:#101a10}
-main{padding:16px;max-width:1050px;margin:auto}
-.page{display:none}.page.active{display:block}
-h1,h2,h3{color:var(--gold)}
-.hero{padding:25px 18px;border-radius:16px;background:linear-gradient(135deg,#16472e,#07130f);border:1px solid #987b3e;margin-bottom:18px}
-.hero h1{font-size:30px;margin:5px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid #34533f;border-radius:13px;padding:15px;margin:10px 0}
-.card h3{margin-top:0}
-.muted{color:var(--muted);font-size:13px}
-.score{font-size:23px;font-weight:bold;color:#fff;margin:10px 0}
-.tag{display:inline-block;background:#204d34;color:#cde9d2;border-radius:20px;padding:5px 9px;font-size:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-input{width:100%;padding:12px;border-radius:8px;border:1px solid #56715c;background:#0a1b12;color:white;margin:8px 0}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
-td,th{padding:10px 7px;border-bottom:1px solid #34533f;text-align:left}
-th{color:var(--gold)}
-.status{color:#8ee4a9}
-footer{padding:25px;text-align:center;color:var(--muted);border-top:1px solid #34533f;margin-top:30px}
-a{color:var(--gold)}
-.hidden{display:none}
+main{padding:16px;max-width:1050px;margin:auto}.page{display:none}.page.active{display:block}
+h1,h2,h3{color:var(--gold)}.hero{padding:25px 18px;border-radius:16px;background:linear-gradient(135deg,#16472e,#07130f);border:1px solid #987b3e;margin-bottom:18px}
+.hero h1{font-size:30px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0;overflow-wrap:anywhere}
+.card h3{margin-top:0}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.score{font-size:21px;font-weight:bold;color:#fff;margin:10px 0}.tag{display:inline-block;background:#204d34;color:#cde9d2;border-radius:20px;padding:5px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}input{width:100%;padding:12px;border-radius:8px;border:1px solid #56715c;background:#0a1b12;color:white;margin:8px 0}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:430px}td,th{padding:10px 7px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--gold)}
+.status{color:#8ee4a9}footer{padding:25px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
+a{color:var(--gold)}.error{color:#ffaaa0}.notice{padding:12px;background:#18291f;border-left:3px solid var(--gold);border-radius:8px;color:var(--muted);font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">🏏 MATCHMIND 50</div>
- <p>Your Cricket • Your Scores • Your Analysis</p>
-</header>
-
+<header><div class="logo">🏏 MATCHMIND 50</div><p>Your Cricket • Your Scores • Your Analysis</p></header>
 <nav id="nav">
- <button class="active" data-page="home">Home</button>
- <button data-page="live">Live Scores</button>
- <button data-page="fixtures">Fixtures</button>
- <button data-page="results">Results</button>
- <button data-page="series">Series</button>
- <button data-page="points">Points Table</button>
- <button data-page="teams">Teams</button>
- <button data-page="players">Players</button>
- <button data-page="analysis">Analysis</button>
- <button data-page="contact">Contact</button>
+<button class="active" data-page="home">Home</button><button data-page="live">Live Scores</button><button data-page="fixtures">Fixtures</button><button data-page="results">Results</button><button data-page="series">Series</button><button data-page="points">Points Table</button><button data-page="leagues">Leagues</button><button data-page="teams">Teams</button><button data-page="players">Players</button><button data-page="analysis">Analysis</button><button data-page="contact">Contact</button>
 </nav>
-
 <main>
 <section class="page active" id="home">
- <div class="hero">
-  <span class="tag">CRICKET HUB</span>
-  <h1>Welcome to MatchMind50</h1>
-  <p>Live cricket scores, match information, fixtures, results and cricket analysis.</p>
-  <button class="primary" onclick="showPage('live')">Explore Live Scores →</button>
- </div>
- <h2>Cricket Centre</h2>
- <div class="grid">
-  <button onclick="showPage('live')">🔴 Live Scores</button>
-  <button onclick="showPage('fixtures')">📅 Fixtures</button>
-  <button onclick="showPage('results')">🏆 Results</button>
-  <button onclick="showPage('series')">🏏 Series</button>
-  <button onclick="showPage('points')">📊 Points Table</button>
-  <button onclick="showPage('players')">⭐ Players</button>
- </div>
- <div class="card">
-  <h3>Latest Match Updates</h3>
-  <p class="muted">Load current match data to see available scores.</p>
-  <button onclick="loadLive()">Load Current Matches</button>
- </div>
+<div class="hero"><span class="tag">CRICKET HUB</span><h1>Welcome to MatchMind50</h1><p>Live cricket scores, match information, fixtures, results and cricket analysis.</p><button class="primary" data-page="live">Explore Live Scores →</button></div>
+<h2>Cricket Centre</h2><div class="grid">
+<button data-page="live">🔴 Live Scores</button><button data-page="fixtures">📅 Fixtures</button><button data-page="results">🏆 Results</button><button data-page="series">🏏 Series</button><button data-page="points">📊 Points Table</button><button data-page="leagues">🌍 Leagues</button><button data-page="players">⭐ Players</button>
+</div><div class="card"><h3>Latest Match Updates</h3><p class="muted">Load current match data to see available scores.</p><button class="primary" data-action="live">Load Current Matches</button><div id="homeLive" class="muted"></div></div>
 </section>
-
-<section class="page" id="live">
- <h1>🔴 Live Scores</h1>
- <p class="muted">Current matches and available live score information.</p>
- <button class="primary" onclick="loadLive()">Refresh Live Scores</button>
- <div id="liveData" class="card">Tap Refresh Live Scores to load data.</div>
-</section>
-
-<section class="page" id="fixtures">
- <h1>📅 Fixtures & Schedule</h1>
- <button onclick="loadMatches()">Load Fixtures</button>
- <div id="fixtureData" class="card">Upcoming and listed matches will appear here.</div>
-</section>
-
-<section class="page" id="results">
- <h1>🏆 Match Results</h1>
- <button onclick="loadMatches()">Load Results</button>
- <div id="resultData" class="card">Completed matches will appear here.</div>
-</section>
-
-<section class="page" id="series">
- <h1>🏏 Cricket Series</h1>
- <button onclick="loadSeries()">Load Series</button>
- <div id="seriesData" class="card">IPL, international and other covered series will appear here.</div>
- <div id="seriesDetail"></div>
-</section>
-
-<section class="page" id="points">
- <h1>📊 Points Table</h1>
- <div class="card">
-  <p>Choose a tournament to check available standings.</p>
-  <input id="seriesId" placeholder="Series ID (if standings API is available)">
-  <button onclick="showPointsNotice()">Check Points Table</button>
-  <div id="pointsData" class="muted">Standings require a supported tournament points-table data source. Match scores alone cannot calculate official NRR or standings.</div>
- </div>
-</section>
-
-<section class="page" id="teams">
- <h1>🏟️ Teams</h1>
- <button onclick="loadLive()">Load Teams from Current Matches</button>
- <div id="teamData" class="card">Teams will be collected from API match data.</div>
-</section>
-
-<section class="page" id="players">
- <h1>⭐ Player Search</h1>
- <input id="playerName" placeholder="Enter player name">
- <button onclick="searchPlayer()">Search Player</button>
- <div id="playerData" class="card">Search for a player.</div>
-</section>
-
-<section class="page" id="analysis">
- <h1>📈 Match Analysis</h1>
- <div class="card">
-  <h3>Match Information</h3>
-  <p>View available match scores, team information and status from the cricket data provider.</p>
-  <button onclick="showPage('live')">Open Live Matches</button>
- </div>
- <div class="card">
-  <h3>Toss & Winner Analysis</h3>
-  <p class="muted">Analysis is informational only. No guaranteed predictions or winnings.</p>
- </div>
-</section>
-
-<section class="page" id="contact">
- <h1>Contact MatchMind50</h1>
- <div class="card">
-  <h3>WhatsApp Enquiry</h3>
-  <p>Contact us for enquiries and match analysis services.</p>
-  <button class="primary" onclick="window.open('https://wa.me/917696535319','_blank')">Chat on WhatsApp</button>
-  <p>Email: <a href="mailto:Ranavishal063@gmail.com">Ranavishal063@gmail.com</a></p>
- </div>
- <div class="card">
-  <h3>Pricing</h3>
-  <div class="score">$50 USD</div>
-  <p class="muted">One match request. Each additional match requires a separate request/payment.</p>
- </div>
- <div class="card">
-  <h3>Disclaimer</h3>
-  <p class="muted">All predictions and analysis are opinions based on available information, not guaranteed results. Cricket outcomes are uncertain. MatchMind 50 does not promise winnings or guaranteed returns. Please follow applicable local laws and regulations. This website does not accept bets or betting deposits.</p>
- </div>
-</section>
+<section class="page" id="live"><h1>🔴 Live Scores</h1><p class="muted">Current matches and available live score information.</p><button class="primary" data-action="live">Refresh Live Scores</button><div id="liveData" class="card">Tap Refresh Live Scores to load data.</div></section>
+<section class="page" id="fixtures"><h1>📅 Fixtures & Schedule</h1><button class="primary" data-action="matches">Load Fixtures</button><div id="fixtureData" class="card">Upcoming matches appear here.</div></section>
+<section class="page" id="results"><h1>🏆 Match Results</h1><button class="primary" data-action="matches">Load Results</button><div id="resultData" class="card">Completed matches appear here.</div></section>
+<section class="page" id="series"><h1>🏏 Cricket Series</h1><button class="primary" data-action="series">Load Series</button><div id="seriesData" class="card">Series information appears here.</div><div id="seriesDetail"></div></section>
+<section class="page" id="points"><h1>📊 Points Table</h1><div class="card"><p>Enter a series ID to check if standings data is available.</p><input id="seriesId" placeholder="Series ID"><button class="primary" data-action="points">Check Points Table</button><div id="pointsData" class="muted"></div></div><div class="notice">Official standings and NRR are shown only if the data provider supplies them. No standings are invented.</div></section>
+<section class="page" id="leagues"><h1>🏆 Cricket Leagues</h1><div class="grid" id="leagueGrid"></div></section>
+<section class="page" id="leagueDetail"><button class="secondary" data-page="leagues">← Back to Leagues</button><h1 id="leagueTitle">Tournament</h1><p id="leagueDescription" class="muted"></p><div class="actions"><button data-page="live">Live Matches</button><button data-page="fixtures">Fixtures</button><button data-page="points">Points Table</button></div></section>
+<section class="page" id="teams"><h1>🏟️ Teams</h1><button class="primary" data-action="live">Load Teams from Matches</button><div id="teamData" class="card">Teams are collected from available match data.</div></section>
+<section class="page" id="players"><h1>⭐ Player Search</h1><input id="playerName" placeholder="Enter player name"><button class="primary" data-action="player">Search Player</button><div id="playerData" class="card">Search for a player.</div></section>
+<section class="page" id="analysis"><h1>📈 Match Analysis</h1><div class="grid"><div class="card"><h3>Toss Analysis</h3><p class="muted">Understand toss impact, venue and conditions.</p><button data-page="toss">Explore</button></div><div class="card"><h3>Match Analysis</h3><p class="muted">Explore team form and match factors.</p><button data-page="matchAnalysis">Explore</button></div></div><div class="notice">Analysis is informational only. No guaranteed match outcomes or winnings.</div></section>
+<section class="page" id="toss"><button data-page="analysis">← Back</button><h1>Toss Analysis</h1><div class="card">Toss impact depends on pitch, weather, venue and team strategy. Match-specific analysis will appear when reliable data is available.</div></section>
+<section class="page" id="matchAnalysis"><button data-page="analysis">← Back</button><h1>Match Analysis</h1><div class="card">Compare team form, playing conditions, venue and recent performances. No result is guaranteed.</div></section>
+<section class="page" id="contact"><h1>Contact MatchMind50</h1><div class="card"><h3>WhatsApp Enquiry</h3><p>Contact us for enquiries and match analysis services.</p><a href="https://wa.me/917696535319" target="_blank" rel="noopener"><button class="primary">Chat on WhatsApp</button></a><p>Email: <a href="mailto:Ranavishal063@gmail.com">Ranavishal063@gmail.com</a></p></div><div class="card"><h3>Pricing</h3><div class="score">$50 USD</div><p class="muted">One match request. Each additional match requires a separate request/payment.</p></div><div class="card"><h3>Disclaimer</h3><p class="muted">All predictions and analysis are opinions based on available information, not guaranteed results. Cricket outcomes are uncertain. MatchMind 50 does not promise winnings or guaranteed returns. Please follow applicable local laws and regulations. This website does not accept bets or betting deposits.</p></div></section>
 </main>
-
-<footer>
- <p>© 2026 MatchMind50. All Rights Reserved.</p>
- <p>Cricket information is subject to API availability and coverage.</p>
- <p><a href="mailto:Ranavishal063@gmail.com">Contact Us</a></p>
-</footer>
-
+<footer><p>© 2026 MatchMind50. All Rights Reserved.</p><p>Cricket information is subject to API availability and coverage.</p><a href="mailto:Ranavishal063@gmail.com">Contact Us</a></footer>
 <script>
-/* Paste your NEW CricketData API key below.
-   Do not share your key publicly. */
-const API_KEY = "a05afeaa-5254-4f2b-9067-c86230495f9a";
-const BASE = "https://api.cricapi.com/v1/";
-
+/* Add a NEW API key here after regenerating the exposed old key. */
+const API_KEY="PASTE_YOUR_NEW_API_KEY_HERE";
+const BASE="https://api.cricapi.com/v1/";
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const page=document.getElementById(id);if(page)page.classList.add("active");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  window.scrollTo(0,0);
 }
-document.getElementById("nav").addEventListener("click",e=>{
- const b=e.target.closest("button[data-page]");
- if(b) showPage(b.dataset.page);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.addEventListener("click",function(e){
+ const btn=e.target.closest("button");if(!btn)return;
+ if(btn.dataset.page){showPage(btn.dataset.page);return;}
+ const action=btn.dataset.action;
+ if(action==="live")loadLive();
+ if(action==="matches")loadMatches();
+ if(action==="series")loadSeries();
+ if(action==="points")loadPoints();
+ if(action==="player")searchPlayer();
+ const league=btn.dataset.league;if(league)openLeague(league);
+ const sid=btn.dataset.series;if(sid)loadSeriesInfo(sid);
+ const mid=btn.dataset.match;if(mid)loadScorecard(mid);
+ const pid=btn.dataset.player;if(pid)loadPlayerInfo(pid);
 });
-
 async function api(endpoint,params={}){
- if(!API_KEY || API_KEY.includes("PASTE_")){
-  throw new Error("Please add your API key inside the code first.");
- }
- const url=new URL(BASE+endpoint);
- url.searchParams.set("apikey",API_KEY);
- url.searchParams.set("offset","0");
- Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
- const response=await fetch(url);
- if(!response.ok) throw new Error("API connection error: "+response.status);
- const json=await response.json();
- if(json.status!=="success") throw new Error(json.reason||"API request failed. Check your API quota and plan.");
- return json.data;
+ if(!API_KEY||API_KEY.includes("PASTE_"))throw new Error("API key add karni baaki hai. Please add your new API key in the code.");
+ const u=new URL(BASE+endpoint);u.searchParams.set("apikey",API_KEY);u.searchParams.set("offset","0");
+ Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+ const res=await fetch(u);if(!res.ok)throw new Error("API connection error: "+res.status);
+ const j=await res.json();if(j.status!=="success")throw new Error(j.reason||"API request failed. Check daily quota and plan.");return j.data;
 }
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function scoreText(scores){
- if(!Array.isArray(scores)||!scores.length)return "Score not available";
- return scores.map(s=>`${esc(s.inning||s.team||"Innings")}: ${s.r??"-"}/${s.w??"-"} (${s.o??"-"} overs)`).join("<br>");
-}
-function matchCard(m,showDetail=true){
- const teams=Array.isArray(m.teams)?m.teams.join(" vs "):(m.name||"Match");
- return `<div class="card">
- <span class="tag">${esc((m.matchType||"CRICKET").toUpperCase())}</span>
- <h3>${esc(teams)}</h3>
- <div class="score">${scoreText(m.score)}</div>
- <p class="status">${esc(m.status||"Status unavailable")}</p>
- <p class="muted">${esc(m.date||"")} ${m.venue?"• "+esc(m.venue):""}</p>
- ${showDetail&&m.id?`<button onclick="loadScorecard('${esc(m.id)}')">View Scorecard</button>`:""}
- </div>`;
-}
-function errorBox(err){return `<p style="color:#ffb5a8">⚠️ ${esc(err.message||err)}</p>`;}
-
+function errorHTML(e){return '<p class="error">⚠️ '+esc(e.message||e)+'</p>';}
+function scoreText(scores){if(!Array.isArray(scores)||!scores.length)return "Score not available";return scores.map(s=>esc(s.inning||"Innings")+": "+esc(s.r??"-")+"/"+esc(s.w??"-")+" ("+esc(s.o??"-")+" overs)").join("<br>");}
+function matchCard(m){const teams=Array.isArray(m.teams)?m.teams.join(" vs "):(m.name||"Match");return '<div class="card"><span class="tag">'+esc((m.matchType||"CRICKET").toUpperCase())+'</span><h3>'+esc(teams)+'</h3><div class="score">'+scoreText(m.score)+'</div><p class="status">'+esc(m.status||"Status unavailable")+'</p><p class="muted">'+esc(m.date||"")+' '+esc(m.venue||"")+'</p>'+(m.id?'<button data-match="'+esc(m.id)+'">View Scorecard</button>':'')+'</div>';}
 async function loadLive(){
- const el=document.getElementById("liveData");
- el.innerHTML="Loading current matches...";
- try{
-  const data=await api("currentMatches");
-  el.innerHTML=Array.isArray(data)&&data.length?data.map(m=>matchCard(m)).join(""):"No current matches returned by API.";
-  showTeams(data||[]);
- }catch(e){el.innerHTML=errorBox(e);}
+ const el=document.getElementById("liveData");el.innerHTML="Loading current matches...";
+ try{const data=await api("currentMatches");const list=Array.isArray(data)?data:[];el.innerHTML=list.length?list.map(matchCard).join(""):"No current matches returned by API.";document.getElementById("homeLive").innerHTML=list.slice(0,2).map(matchCard).join("");const teams=[...new Set(list.flatMap(m=>m.teams||[]))];document.getElementById("teamData").innerHTML=teams.length?teams.map(t=>'<p>'+esc(t)+'</p>').join(""):"No team list available from current matches.";}
+ catch(e){el.innerHTML=errorHTML(e);document.getElementById("homeLive").innerHTML=errorHTML(e);document.getElementById("teamData").innerHTML=errorHTML(e);}
 }
 async function loadMatches(){
- const f=document.getElementById("fixtureData"),r=document.getElementById("resultData");
- f.innerHTML="Loading matches...";r.innerHTML="Loading results...";
- try{
-  const data=await api("matches");
-  const list=Array.isArray(data)?data:[];
-  const now=new Date();
-  const upcoming=list.filter(m=>m.date && new Date(m.date)>=new Date(now.toDateString()));
-  const completed=list.filter(m=>m.status && /won|draw|tied|no result|abandoned/i.test(m.status));
-  f.innerHTML=upcoming.length?upcoming.map(m=>matchCard(m)).join(""):"No upcoming fixtures returned in this API list.";
-  r.innerHTML=completed.length?completed.map(m=>matchCard(m)).join(""):"No completed results returned in this API list.";
- }catch(e){f.innerHTML=errorBox(e);r.innerHTML=errorBox(e);}
+ const f=document.getElementById("fixtureData"),r=document.getElementById("resultData");f.innerHTML="Loading matches...";r.innerHTML="Loading results...";
+ try{const data=await api("matches");const list=Array.isArray(data)?data:[];const done=list.filter(m=>/won|draw|tied|no result|abandoned/i.test(m.status||""));const upcoming=list.filter(m=>!done.includes(m));f.innerHTML=upcoming.length?upcoming.map(matchCard).join(""):"No upcoming fixtures returned.";r.innerHTML=done.length?done.map(matchCard).join(""):"No completed results returned.";}
+ catch(e){f.innerHTML=errorHTML(e);r.innerHTML=errorHTML(e);}
 }
 async function loadSeries(){
- const el=document.getElementById("seriesData");
- el.innerHTML="Loading series...";
- try{
-  const data=await api("series");
-  el.innerHTML=(data||[]).map(s=>`<div class="card">
-  <h3>${esc(s.name)}</h3>
-  <p class="muted">${esc(s.startDate||"")} – ${esc(s.endDate||"")}</p>
-  <p>Matches: ${esc(s.matches??"Not listed")} | T20: ${esc(s.t20??0)} | ODI: ${esc(s.odi??0)} | Test: ${esc(s.test??0)}</p>
-  <button onclick="loadSeriesInfo('${esc(s.id)}')">View Series Details</button>
-  </div>`).join("")||"No series found.";
- }catch(e){el.innerHTML=errorBox(e);}
+ const el=document.getElementById("seriesData");el.innerHTML="Loading series...";
+ try{const data=await api("series");el.innerHTML=(data||[]).map(s=>'<div class="card"><h3>'+esc(s.name||"Cricket Series")+'</h3><p class="muted">'+esc(s.startDate||"")+' – '+esc(s.endDate||"")+'</p><p>Matches: '+esc(s.matches??"Not listed")+'</p><button data-series="'+esc(s.id||"")+'">View Series Details</button><button data-use-series="'+esc(s.id||"")+'">Use Series ID</button></div>').join("")||"No series found.";}
+ catch(e){el.innerHTML=errorHTML(e);}
 }
 async function loadSeriesInfo(id){
- const el=document.getElementById("seriesDetail");
- el.innerHTML="Loading series details...";
- try{
-  const d=await api("series_info",{id});
-  const info=d.info||{};
-  const list=d.matchList||[];
-  el.innerHTML=`<div class="card"><h2>${esc(info.name||"Series Details")}</h2>
-  <p>Matches listed: ${list.length}</p>
-  ${list.map(m=>matchCard(m,false)).join("")}</div>`;
- }catch(e){el.innerHTML=errorBox(e);}
+ const el=document.getElementById("seriesDetail");el.innerHTML="Loading series details...";
+ try{const d=await api("series_info",{id:id});const info=d.info||{};const list=d.matchList||[];el.innerHTML='<div class="card"><h2>'+esc(info.name||"Series Details")+'</h2><p>Matches listed: '+list.length+'</p>'+list.map(matchCard).join("")+'</div>';}
+ catch(e){el.innerHTML=errorHTML(e);}
 }
 async function loadScorecard(id){
- const target=document.getElementById("liveData");
- target.innerHTML="Loading scorecard...";
- try{
-  const d=await api("match_scorecard",{id});
-  target.innerHTML=`<div class="card"><h2>Full Scorecard</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:white">${esc(JSON.stringify(d,null,2))}</pre></div>`;
- }catch(e){
-  target.innerHTML=errorBox(e)+"<p class='muted'>Full scorecard may require a paid Fantasy API plan or may not be enabled for this match.</p>";
- }
+ const el=document.getElementById("liveData");el.innerHTML="Loading scorecard...";
+ try{const d=await api("match_scorecard",{id:id});el.innerHTML='<div class="card"><h2>Full Scorecard</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(d,null,2))+'</pre></div>';}
+ catch(e){el.innerHTML=errorHTML(e)+'<p class="muted">Full scorecard availability depends on your API plan.</p>';}
 }
-function showTeams(matches){
- const teams=[...new Set((matches||[]).flatMap(m=>m.teams||[]))];
- document.getElementById("teamData").innerHTML=teams.length?
-  `<div class="grid">${teams.map(t=>`<div class="card">${esc(t)}</div>`).join("")}</div>`:
-  "No team list available from current matches.";
+async function loadPoints(){
+ const id=document.getElementById("seriesId").value.trim(),el=document.getElementById("pointsData");if(!id){el.textContent="Please enter a Series ID.";return;}el.textContent="Checking points table availability...";
+ try{const d=await api("series_points_table",{id:id});el.innerHTML='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(d,null,2))+'</pre>';}
+ catch(e){el.innerHTML=errorHTML(e)+'<p class="muted">Your API plan may not include official tournament standings.</p>';}
 }
 async function searchPlayer(){
- const name=document.getElementById("playerName").value.trim();
- const el=document.getElementById("playerData");
- if(!name){el.innerHTML="Please enter a player name.";return;}
- el.innerHTML="Searching...";
- try{
-  const d=await api("players",{search:name});
-  el.innerHTML=(d||[]).map(p=>`<div class="card"><h3>${esc(p.name||p.playerName)}</h3><p>${esc(p.country||"")}</p>${p.id?`<button onclick="loadPlayerInfo('${esc(p.id)}')">Player Details</button>`:""}</div>`).join("")||"No players found.";
- }catch(e){el.innerHTML=errorBox(e);}
+ const name=document.getElementById("playerName").value.trim(),el=document.getElementById("playerData");if(!name){el.textContent="Please enter a player name.";return;}el.textContent="Searching...";
+ try{const d=await api("players",{search:name});el.innerHTML=(d||[]).map(p=>'<div class="card"><h3>'+esc(p.name||p.playerName)+'</h3><p>'+esc(p.country||"")+'</p><button data-player="'+esc(p.id||"")+'">Player Details</button></div>').join("")||"No players found.";}
+ catch(e){el.innerHTML=errorHTML(e);}
 }
 async function loadPlayerInfo(id){
- const el=document.getElementById("playerData");
- el.innerHTML="Loading player details...";
- try{
-  const d=await api("players_info",{id});
-  el.innerHTML=`<pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(d,null,2))}</pre>`;
- }catch(e){el.innerHTML=errorBox(e);}
+ const el=document.getElementById("playerData");el.textContent="Loading player details...";
+ try{const d=await api("players_info",{id:id});el.innerHTML='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(d,null,2))+'</pre>';}
+ catch(e){el.innerHTML=errorHTML(e);}
 }
-function showPointsNotice(){
- document.getElementById("pointsData").innerHTML=
- "Official league standings and NRR are not supplied by the basic match-list response. A supported standings/points-table API or verified tournament data source is needed. Fantasy match_points is fantasy scoring, not a tournament points table.";
-}
+function openLeague(name){document.getElementById("leagueTitle").textContent=name;document.getElementById("leagueDescription").textContent=name+" tournament information and available match data.";showPage("leagueDetail");}
+const leagues=["IPL","PSL","BBL","WPL","CPL","SA20","BPL","International Cricket"];
+document.getElementById("leagueGrid").innerHTML=leagues.map(n=>'<div class="card"><h3>🏆 '+esc(n)+'</h3><p class="muted">Explore tournament matches and information.</p><button data-league="'+esc(n)+'">Explore</button></div>').join("");
 </script>
 </body>
 </html>
